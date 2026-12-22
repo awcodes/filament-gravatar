@@ -24,6 +24,7 @@ class Gravatar
      * @param  string  $rating  Maximum rating (inclusive) [ g | pg | r | x ]
      * @param  bool  $asImage  True to return a complete IMG tag False for just the URL
      * @param  array  $attributes  Optional, additional key/value attributes to include in the IMG tag
+     * @param  string|null  $name  Name to extract initials from, only sent when the default is initials
      * @return string containing either just a URL or a complete image tag
      *
      * @source https://gravatar.com/site/implement/images/php/
@@ -34,13 +35,17 @@ class Gravatar
         string $default = Defaults::Mp->value,
         string $rating = Rating::G->value,
         bool $asImage = false,
-        array $attributes = []
+        array $attributes = [],
+        ?string $name = null,
     ): string {
         $url = 'https://www.gravatar.com/avatar';
         if (! in_array($email, [null, '', '0'], true)) {
             $url .= '/' . md5(mb_strtolower(trim($email)));
         }
         $url .= "?s=$size&d=$default&r=$rating";
+        if ($default === Defaults::Initials->value && filled($name)) {
+            $url .= '&name=' . rawurlencode(trim($name));
+        }
         if ($asImage) {
             $url = '<img src="' . $url . '"';
             foreach ($attributes as $key => $val) {

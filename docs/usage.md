@@ -27,6 +27,7 @@ Gravatar::get(
     rating: 'pg',
     asImage: false,
     attributes: [],
+    name: null,
 );
 ```
 
@@ -38,11 +39,22 @@ Gravatar::get(
 | `rating` | `string` | `g` | Maximum content rating |
 | `asImage` | `bool` | `false` | Return a full image tag instead of a URL |
 | `attributes` | `array` | `[]` | Extra attributes for the image tag |
+| `name` | `?string` | `null` | Name to take initials from, used only when `default` is `initials` |
 
 > [!NOTE]
 > `Gravatar::get()` takes its arguments directly and does not read the panel's plugin settings. Values configured on `GravatarPlugin` apply to panel avatars only — pass them again here if you want to match.
 
 Unlike the plugin methods, these arguments are not validated against the enums. An unrecognized `default` or `rating` is passed through to Gravatar as-is.
+
+## Showing initials
+
+Pass a `name` along with the `initials` default so that people without a Gravatar account get their own initials:
+
+```php
+Gravatar::get('person@example.com', default: 'initials', name: 'John Doe');
+```
+
+Without a `name`, Gravatar can only use the initials on the address's Gravatar account, and serves a generic image if there isn't one. The name is ignored for every other `default`.
 
 ## Returning an image tag
 
