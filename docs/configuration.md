@@ -63,6 +63,9 @@ Accepted values are the cases of `Awcodes\Gravatar\Enums\Defaults`:
 | `robohash` | A generated robot |
 | `404` | No image — Gravatar returns a 404 instead |
 
+> [!NOTE]
+> With `initials`, the user's name is sent to Gravatar as part of the image URL. It comes from Filament, so a custom `getFilamentName()` is respected. No other default sends the name.
+
 Passing a string works too, and is checked against the same enum:
 
 ```php
