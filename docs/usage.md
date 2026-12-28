@@ -54,6 +54,8 @@ Pass a `name` along with the `initials` default so that people without a Gravata
 Gravatar::get('person@example.com', default: 'initials', name: 'John Doe');
 ```
 
+The initials are the first letters of the first and last words, so `John Michael Doe` gives `JD`. Only the initials are sent to Gravatar, never the name itself.
+
 Without a `name`, Gravatar can only use the initials on the address's Gravatar account, and serves a generic image if there isn't one. The name is ignored for every other `default`.
 
 ## Returning an image tag
