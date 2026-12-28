@@ -64,7 +64,7 @@ Accepted values are the cases of `Awcodes\Gravatar\Enums\Defaults`:
 | `404` | No image — Gravatar returns a 404 instead |
 
 > [!NOTE]
-> With `initials`, the user's name is sent to Gravatar as part of the image URL. It comes from Filament, so a custom `getFilamentName()` is respected. No other default sends the name.
+> With `initials`, the user's initials are sent to Gravatar as part of the image URL, never the full name. They are taken from the name Filament uses, so a custom `getFilamentName()` is respected. No other default sends them.
 
 Passing a string works too, and is checked against the same enum:
 

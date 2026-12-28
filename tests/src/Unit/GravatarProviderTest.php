@@ -31,21 +31,21 @@ it('can generate a gravatar URL', function () {
     expect($url)->toBe('https://www.gravatar.com/avatar/55502f40dc8b7c769880b10874abc9d0?s=200&d=robohash&r=pg');
 });
 
-it('sends the user name with the initials default', function () {
+it('sends only the initials of the user name with the initials default', function () {
     $this->panel->plugins([GravatarPlugin::make()->default('initials')]);
 
     $user = User::factory()->make(['email' => 'test@example.com', 'name' => 'John Doe']);
 
     expect((new GravatarProvider)->get($user))
-        ->toBe('https://www.gravatar.com/avatar/55502f40dc8b7c769880b10874abc9d0?s=80&d=initials&r=g&name=John%20Doe');
+        ->toBe('https://www.gravatar.com/avatar/55502f40dc8b7c769880b10874abc9d0?s=80&d=initials&r=g&initials=JD');
 });
 
-it('does not send the user name with other defaults', function () {
+it('does not send initials with other defaults', function () {
     $this->panel->plugins([GravatarPlugin::make()->default('robohash')]);
 
     $user = User::factory()->make(['name' => 'John Doe']);
 
-    expect((new GravatarProvider)->get($user))->not->toContain('name=');
+    expect((new GravatarProvider)->get($user))->not->toContain('initials=');
 });
 
 it('uses the Filament name when the user has one', function () {
@@ -59,7 +59,7 @@ it('uses the Filament name when the user has one', function () {
         }
     };
 
-    expect((new GravatarProvider)->get($user))->toEndWith('&name=Jane%20Smith');
+    expect((new GravatarProvider)->get($user))->toEndWith('&initials=JS');
 });
 
 it('still generates a URL when the user has no name', function () {
