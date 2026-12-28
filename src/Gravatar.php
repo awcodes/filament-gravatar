@@ -24,7 +24,7 @@ class Gravatar
      * @param  string  $rating  Maximum rating (inclusive) [ g | pg | r | x ]
      * @param  bool  $asImage  True to return a complete IMG tag False for just the URL
      * @param  array  $attributes  Optional, additional key/value attributes to include in the IMG tag
-     * @param  string|null  $name  Name to extract initials from, only sent when the default is initials
+     * @param  string|null  $name  Name to take initials from when the default is initials, the name itself is never sent
      * @return string containing either just a URL or a complete image tag
      *
      * @source https://gravatar.com/site/implement/images/php/
@@ -43,8 +43,8 @@ class Gravatar
             $url .= '/' . md5(mb_strtolower(trim($email)));
         }
         $url .= "?s=$size&d=$default&r=$rating";
-        if ($default === Defaults::Initials->value && filled($name)) {
-            $url .= '&name=' . rawurlencode(trim($name));
+        if ($default === Defaults::Initials->value && filled($initials = static::initials($name))) {
+            $url .= '&initials=' . rawurlencode($initials);
         }
         if ($asImage) {
             $url = '<img src="' . $url . '"';
@@ -55,5 +55,20 @@ class Gravatar
         }
 
         return $url;
+    }
+
+    /**
+     * Matches the initials Gravatar takes from a full name: the first and last words only.
+     */
+    protected static function initials(?string $name): string
+    {
+        $initials = collect(preg_split('/\s+/u', $name ?? '') ?: [])
+            ->map(fn (string $word): string => mb_substr((string) preg_replace('/^[^\p{L}\p{N}]+/u', '', $word), 0, 1))
+            ->filter(filled(...))
+            ->values();
+
+        return $initials->count() > 1
+            ? $initials->first() . $initials->last()
+            : (string) $initials->first();
     }
 }
